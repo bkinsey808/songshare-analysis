@@ -183,8 +183,14 @@ def _add_common_mp3_frames(
                 return
             proposed["TXXX:musicbrainz_proposed_" + frame_key] = proposed[frame_key]
             return
-        ctor_args = {"encoding": 3, "text": [proposed[frame_key]]}
-        tags.add(ctor(**ctor_args))
+        # Construct the frame without passing an `encoding` keyword to
+        # remain compatible with various Mutagen versions and stubs.
+        frame = cast("Any", ctor)(text=[proposed[frame_key]])
+        try:
+            frame.encoding = 3
+        except Exception:
+            pass
+        tags.add(frame)
 
     _maybe_add_or_propose("TIT2", tit2_ctor)
     _maybe_add_or_propose("TPE1", tpe1_ctor)
@@ -200,10 +206,17 @@ def _add_txxx_frames(
     for k, v in proposed.items():
         if k.startswith("TXXX:"):
             desc = k.split("TXXX:", 1)[1]
+            # Create the frame without the `encoding` kw and set it if
+            # the frame instance supports it.
             if isinstance(v, list):
-                tags.add(txxx_ctor(encoding=3, desc=desc, text=list(v)))
+                frame = cast("Any", txxx_ctor)(desc=desc, text=list(v))
             else:
-                tags.add(txxx_ctor(encoding=3, desc=desc, text=[v]))
+                frame = cast("Any", txxx_ctor)(desc=desc, text=[v])
+            try:
+                frame.encoding = 3
+            except Exception:
+                pass
+            tags.add(frame)
 
 
 def _save_tags_with_fallback(tags: "ID3Like", path: Path) -> None:

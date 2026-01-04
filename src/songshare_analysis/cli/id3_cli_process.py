@@ -174,6 +174,3 @@ def _iter_audio_files(path: Path, recursive: bool) -> list[Path]:
             if p.is_file() and p.suffix.lower() in suffixes:
                 out.append(p)
     return out
-
-
-

@@ -59,7 +59,7 @@ def _process_file(
     if not mb_info:
         return {"applied": False, "embed": None}
 
-    from .id3_cli_apply import _maybe_propose_and_apply
+    from songshare_analysis.cli.id3_cli_apply import _maybe_propose_and_apply
 
     return _maybe_propose_and_apply(f, args, logger, mb_info, tags)
 
