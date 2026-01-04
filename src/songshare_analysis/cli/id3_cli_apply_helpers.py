@@ -28,7 +28,7 @@ def _maybe_embed_cover(
     if not isinstance(cover_url, str):
         return None
 
-    from songshare_analysis.id3_cover import _embed_cover_if_needed
+    from songshare_analysis.id3.cover import _embed_cover_if_needed
 
     try:
         res = _embed_cover_if_needed(target_path, cover_url)
@@ -108,7 +108,7 @@ def _prepare_embed(
 
     cover_download_attempted = True
     try:
-        from songshare_analysis.id3_cover import _download_cover_art
+        from songshare_analysis.id3.cover import _download_cover_art
 
         cover_bytes = _download_cover_art(str(cover_url), timeout=5)
         embed_would_write = True
@@ -185,7 +185,7 @@ def _perform_embed(
 
     if cover_bytes is not None:
         try:
-            from songshare_analysis.id3_cover import _embed_cover_mp3
+            from songshare_analysis.id3.cover import _embed_cover_mp3
 
             _embed_cover_mp3(target_path, cover_bytes)
             if logger:
@@ -203,7 +203,7 @@ def _verify_apply_result(
     target_path: Path, proposed: dict[str, str], logger: Logger | LoggerLike
 ) -> bool:
     try:
-        from songshare_analysis.id3_io import read_id3
+        from songshare_analysis.id3.io import read_id3
 
         new_info = read_id3(target_path)
         new_tags = new_info.get("tags", {}) or {}

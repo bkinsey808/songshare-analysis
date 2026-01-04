@@ -4,7 +4,7 @@ from collections.abc import Mapping
 from logging import Logger
 from pathlib import Path
 
-from songshare_analysis.id3_io import apply_metadata
+from songshare_analysis.id3.io import apply_metadata
 from songshare_analysis.mb import propose_metadata_from_mb
 from songshare_analysis.types import Args, LoggerLike, MBInfo, TagValue
 
@@ -99,7 +99,7 @@ def _maybe_propose_and_apply(
     before_tags = existing_tags
     if before_tags is None:
         try:
-            from songshare_analysis.id3_io import read_id3
+            from songshare_analysis.id3.io import read_id3
 
             before_tags = read_id3(target_path).get("tags", {}) or {}
         except Exception:
@@ -194,7 +194,7 @@ def _perform_apply_and_report(
     result["applied"] = bool(verified)
 
     try:
-        from songshare_analysis.id3_io import read_id3
+        from songshare_analysis.id3.io import read_id3
 
         new_info = read_id3(target_path)
         new_tags = new_info.get("tags", {}) or {}

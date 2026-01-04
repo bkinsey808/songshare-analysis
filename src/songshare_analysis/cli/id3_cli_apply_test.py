@@ -4,10 +4,10 @@ from typing import Any
 
 import pytest
 
-from songshare_analysis import id3_io as id3io
 from songshare_analysis import mb as id3mb
 from songshare_analysis.cli import id3_cli_apply as id3_apply
 from songshare_analysis.cli.__main__ import main
+from songshare_analysis.id3 import io as id3io
 from songshare_analysis.types import MBInfo
 
 
@@ -273,7 +273,7 @@ def test_cli_stats_counts_apply_and_embed(
 
     import songshare_analysis.cli.id3_cli_process as id3_process
     import songshare_analysis.mb as id3mb
-    from songshare_analysis import id3_cover
+    from songshare_analysis.id3 import cover as id3_cover
 
     def fake_iter(path: Path, recursive: bool) -> list[Path]:
         return [

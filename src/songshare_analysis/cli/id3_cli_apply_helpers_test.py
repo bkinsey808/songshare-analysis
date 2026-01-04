@@ -9,7 +9,7 @@ import pytest
 
 import songshare_analysis.cli.id3_cli_apply as id3_apply
 import songshare_analysis.cli.id3_cli_print as id3_print
-import songshare_analysis.id3_cover as id3mod
+import songshare_analysis.id3.cover as id3mod
 
 
 def test_print_proposed_metadata_truncation(capsys: pytest.CaptureFixture[str]) -> None:

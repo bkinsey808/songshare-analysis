@@ -21,7 +21,9 @@ from typing import Iterable, List, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-TESTS = ROOT / "tests"
+# Tests are colocated under `src/` in this project. Use `SRC` for quick checks
+# so the script correctly recognizes colocated test files.
+TESTS = SRC
 
 LONG_FILE_THRESHOLD = 400
 IGNORE_PATTERN = re.compile(

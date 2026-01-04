@@ -21,6 +21,5 @@
   "reportUnknownVariableType": false,
   "reportUnknownArgumentType": false,
   "reportUnknownLambdaType": false,
-  "reportUnknownParameterType": false,
-  "reportMissingModuleSource": false
+  "reportUnknownParameterType": false
 }
