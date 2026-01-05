@@ -47,6 +47,26 @@ pip install poetry
 poetry install
 ```
 
+**Recommended local development workflow (preferred)**
+
+- Always use the `songshare-analyze-cpu` Conda/Mamba environment for development. This ensures native binaries and platform-specific wheels are available.
+
+- Typical one-liners:
+
+```bash
+# create or update the env (mamba preferred)
+make songshare-analyze-cpu
+# activate and install the project using Poetry inside the env
+conda activate songshare-analyze-cpu
+pip install poetry
+poetry install
+# run all checks (lint, tests, typechecks — pyright runs inside the Conda env)
+bash scripts/agent-verify-project.sh
+```
+
+- Notes:
+  - `scripts/agent-verify-project.sh` will skip `pyright` when run under Poetry and will only run `pyright` if it detects the `songshare-analyze-cpu` Conda/Mamba environment. This avoids pyright/Node issues on systems where the Conda env isn't present.
+
 If you prefer an all-in-one scripted flow (no activation):
 
 ```bash
@@ -188,14 +208,21 @@ poetry export -f requirements.txt --without-hashes -o requirements.txt
 poetry export -f requirements.txt --dev --without-hashes -o requirements-dev.txt
 ```
 
-Run tests:
+Run tests (recommended: inside the `songshare-analyze-cpu` Conda/Mamba env so native dependencies like Essentia are available):
 
 ```bash
-# With Poetry
+# Preferred (run inside the Conda env):
+make songshare-analyze-cpu  # create/update the env
+conda activate songshare-analyze-cpu
+pip install -e .  # ensure the project is installed into the env
+pytest -q
+
+# Or, if you prefer Poetry inside the env:
+conda activate songshare-analyze-cpu
 poetry run pytest
 
-# Or inside the 'songshare-analyze-cpu' conda env
-# conda activate songshare-analyze-cpu && pytest
+# NOTE: Running pytest outside the Conda env may fail or skip tests
+# that depend on native libraries (Essentia, soundfile, etc.).
 ```
 
 Pre-commit hooks
