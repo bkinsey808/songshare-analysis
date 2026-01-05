@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 from songshare_analysis.essentia.sidecar import read_sidecar, write_analysis_sidecar
