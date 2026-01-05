@@ -8,13 +8,12 @@ set -euo pipefail
 echo "Agent: running quick verification checks"
 
 if command -v poetry >/dev/null 2>&1; then
-  echo "Using poetry (poetry run ...). Running lint, typecheck, and tests"
+  echo "Using poetry (poetry run ...). Running lint and tests. Pyright is skipped under Poetry; run it inside the 'songshare-analyze-cpu' Conda env if you need typechecks"
   poetry run ruff check .
   poetry run isort --check-only .
   poetry run black --check .
-  poetry run pyright src/
   poetry run pytest -q
-  echo "All checks passed under poetry"
+  echo "All checks passed under poetry (pyright skipped)"
   exit 0
 fi
 
