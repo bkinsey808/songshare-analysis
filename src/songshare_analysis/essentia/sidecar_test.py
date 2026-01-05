@@ -1,7 +1,7 @@
-from pathlib import Path
 import json
+from pathlib import Path
 
-from songshare_analysis.essentia.sidecar import write_analysis_sidecar, read_sidecar
+from songshare_analysis.essentia.sidecar import read_sidecar, write_analysis_sidecar
 
 
 def test_write_and_read_sidecar(tmp_path: Path):
@@ -25,4 +25,6 @@ def test_read_corrupt_sidecar(tmp_path: Path, caplog):
     caplog.set_level("ERROR")
     res = read_sidecar(a)
     assert res is None
-    assert any("Failed to read analysis sidecar" in r.getMessage() for r in caplog.records)
+    assert any(
+        "Failed to read analysis sidecar" in r.getMessage() for r in caplog.records
+    )

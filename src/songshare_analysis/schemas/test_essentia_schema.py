@@ -17,7 +17,9 @@ def _schema_path() -> Path:
 
 def test_schema_file_exists():
     p = _schema_path()
-    assert p.exists(), "Schema file must exist: docs/schemas/essentia-analysis.schema.json"
+    assert (
+        p.exists()
+    ), "Schema file must exist: docs/schemas/essentia-analysis.schema.json"
 
 
 def test_valid_and_invalid_examples():
