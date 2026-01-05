@@ -10,6 +10,13 @@ readme = "README.md"
 license = "MIT"
 authors = ["Your Name <you@example.com>"]
 packages = [{ include = "songshare_analysis", from = "src" }]
+
+# Ensure the schema file is included in built distributions so runtime code can
+# access it via package resources if needed.
+include = [
+  { path = "src/songshare_analysis/schemas/essentia-analysis.schema.json", format = "json" }
+]
+
 scripts = { "songshare-analyze" = "songshare_analysis.cli.__main__:main" }
 
 [tool.black]
